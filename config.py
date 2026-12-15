@@ -68,6 +68,8 @@ class Config:
     ai_window_hours: int = 72        # لا نُثري إلا فيديوهات هذه النافذة (توفيراً للـ GPU)
     ai_translate: int = 1            # 1 = يترجم العناوين غير العربية إلى لغة الملخصات
     ai_classify: int = 1             # 1 = يصنّف العناوين الملتبسة (clickbait/نوع/ترويج/إعادة تدوير) بالنموذج
+    ai_classify_backend: str = "ollama"   # ollama | jev (نموذج قرار على المعالج؛ يرجع إلى Ollama إن لم يعمل)
+    ai_jev_url: str = "http://127.0.0.1:8017"   # عنوان خادم jev المحلي
     ai_semantic_threshold: float = 0.76   # أدنى تشابه تضمين لضم فيديو إلى قصة
     ai_dup_threshold: float = 0.90        # تشابه يُعتبر معه الفيديو إعادة تدوير لفيديو أقدم
 
@@ -82,7 +84,7 @@ SECTIONS = {
     "summary": ("summary_model", "summary_lang", "summary_ollama_url", "summary_cache", "summary_page_budget"),
     "nlp": ("nlp_enabled", "nlp_rules", "nlp_clickbait_threshold"),
     "ai": ("ai_enabled", "ai_model", "ai_embed_model", "ai_embed_path", "ai_keep_alive", "ai_batch", "ai_window_hours",
-           "ai_translate", "ai_classify", "ai_semantic_threshold", "ai_dup_threshold"),
+           "ai_translate", "ai_classify", "ai_classify_backend", "ai_jev_url", "ai_semantic_threshold", "ai_dup_threshold"),
 }
 _DEFAULTS = Config()
 _FIELDS = {f.name for f in fields(Config)}
@@ -151,6 +153,9 @@ def _validate(c):
     need(0.0 <= c.ai_semantic_threshold <= 1.0 and 0.0 <= c.ai_dup_threshold <= 1.0, "ai thresholds must be 0-1")
     need(c.summary_ollama_url.startswith(("http://127.0.0.1", "http://localhost", "http://[::1]")),
          "summary ollama_url must point to this machine (transcripts are not sent elsewhere)")
+    need(c.ai_classify_backend in ("ollama", "jev"), 'ai classify_backend must be "ollama" or "jev"')
+    need(c.ai_jev_url.startswith(("http://127.0.0.1", "http://localhost", "http://[::1]")),
+         "ai jev_url must point to this machine (titles are not sent elsewhere)")
 
 
 def _read_toml(path, explicit):

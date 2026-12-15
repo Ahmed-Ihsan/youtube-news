@@ -10,6 +10,7 @@ import numpy as np
 
 import config
 import db
+import jev
 import llm
 import prefs
 
@@ -250,8 +251,46 @@ def is_ambiguous(v):
     return 0.25 <= f.get("cb", 0.0) <= 0.8 or bool(f.get("sponsored"))
 
 
+# لا نسأل jev عن النوع: على 40 فيديو من بياناتك وافق gemma4 في 9-12 فقط (يميل إلى review/comparison).
+# نعيد kind="other" فتعرض الواجهة نوع القواعد (titlenlp) بدلاً منه.
+JEV_QUESTIONS = {
+    "clickbait": {"type": "noul", "instructions": "The title is clickbait: it exaggerates, withholds the key fact, "
+                                                  "or promises more than a video can deliver."},
+    "promo": {"type": "noul", "instructions": "The video is an advertisement, sponsored, a product or course pitch, "
+                                              "or self-promotion."},
+    "recycled": {"type": "noul", "instructions": "The video is a recap, reaction, 'everything you missed' or a rehash "
+                                                 "of already known news rather than new information."},
+}
+
+
+def classify_model(cfg=None):
+    """مفتاح نموذج التصنيف (يُخزَّن مع كل نتيجة): jev:<اسم> إن اختير jev وكان يعمل، وإلا نموذج Ollama."""
+    cfg = cfg or config.current()
+    if cfg.ai_classify_backend == "jev":
+        name = jev.model_name(cfg)
+        if name:
+            return "jev:" + name
+    return llm.chat_model(cfg)
+
+
+def _jev_state(v):
+    desc = re.sub(r"\s+", " ", (v.get("description") or "")[:300]).strip()
+    return f"YouTube video\nChannel: {v['channel'][:60]}\nTitle: {v['title'][:200]}\nDescription: {desc}"
+
+
+def parse_jev(ans):
+    """إجابات jev ← نفس شكل نتيجة Ollama. إجابة ناقصة => None (تُعامل كعنصر أسقطه النموذج)."""
+    try:
+        cb, promo, rec = (float(ans[k]["noul"]) for k in ("clickbait", "promo", "recycled"))
+    except (KeyError, TypeError, ValueError):
+        return None
+    return {"cb": round(max(0.0, min(1.0, cb)), 2), "kind": "other",
+            "promo": promo >= 0.5, "recycled": rec >= 0.5, "reason": "",
+            "p": {"promo": round(promo, 2), "recycled": round(rec, 2)}}
+
+
 def _classify_todo(items, cfg):
-    model = llm.chat_model(cfg)
+    model = classify_model(cfg)
     cand = [v for v in items if is_ambiguous(v)]
     have = db.ai_get("classify", [v["id"] for v in cand])
     todo = []
@@ -264,8 +303,23 @@ def _classify_todo(items, cfg):
 
 def classify_missing(items, cfg=None):
     cfg = cfg or config.current()
-    model = llm.chat_model(cfg)
+    model = classify_model(cfg)
     todo = _classify_todo(items, cfg)[:MAX_PER_CYCLE]
+    if model.startswith("jev:"):
+        def call_jev(chunk):
+            """طلب لكل فيديو (jev يقرأ حالة واحدة). فيديو رُفض طلبه يُسقط وحده؛ توقف الخادم يوقف المرحلة."""
+            out = {}
+            for k, (v, _) in enumerate(chunk):
+                try:
+                    res = parse_jev(jev.decide(_jev_state(v), JEV_QUESTIONS, cfg))
+                except llm.LLMError as ex:
+                    if not ex.bad:
+                        raise
+                    res = None
+                if res:
+                    out[k] = res
+            return out
+        return run_batches(todo, cfg.ai_batch, call_jev, "classify", model)
 
     def call(chunk):
         titles = [v["title"][:200] for v, _ in chunk]
@@ -278,10 +332,14 @@ def classify_missing(items, cfg=None):
 
 
 def load_classes(ids):
-    model = llm.chat_model()
+    """نتائج نموذج التصنيف الحالي، وكذلك نتائج jev ونموذج Ollama معاً حين يكون jev هو المختار
+    (فلا تختفي الوسوم لحظة يتوقف jev ونرجع إلى Ollama، أو العكس)."""
+    cfg = config.current()
+    ok = {llm.chat_model(cfg)}
+    jev_on = cfg.ai_classify_backend == "jev"
     out = {}
     for vid, row in db.ai_get("classify", ids).items():
-        if row["model"] == model:
+        if row["model"] in ok or (jev_on and str(row["model"]).startswith("jev:")):
             try:
                 p = json.loads(row["payload"])
             except ValueError:
