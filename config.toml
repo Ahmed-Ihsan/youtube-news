@@ -1,0 +1,60 @@
+# إعدادات Tally. كل القيم اختيارية؛ المكتوب هنا هو الافتراضي.
+# الأولوية: خيارات سطر الأوامر > متغيرات البيئة (TALLY_PORT ...) > هذا الملف.
+# المسارات النسبية تُحسب من مجلد المشروع.
+
+[server]
+host = "127.0.0.1"   # لا تغيّره إلى 0.0.0.0 دون حماية: الخادم بلا تسجيل دخول
+port = 8765
+
+[fetch]
+cache_ttl = 900      # ثوانٍ لا نعيد فيها جلب القناة (يوتيوب يعلن max-age=900)
+retention_days = 45  # أيام التاريخ المحفوظة في القاعدة (RSS وحده يعطي آخر 15 فيديو)
+per_channel = 15     # فيديوهات لكل قناة (الحد الأقصى في RSS هو 15)
+workers = 24         # عدد الطلبات المتوازية
+http_timeout = 15.0  # مهلة كل طلب بالثواني
+
+[paths]
+channels_file = "channels.txt"
+ids_cache = ".ids.json"
+db = "tally.db"        # قاعدة SQLite: الفيديوهات وحالة الجلب
+
+[logging]
+level = "INFO"            # DEBUG | INFO | WARNING | ERROR
+format = "text"           # text | json (json مناسب للأدوات: سطر JSON لكل حدث)
+file = "logs/tally.log"   # "" لإيقاف الملف والاكتفاء بالشاشة
+max_bytes = 1000000       # حجم الملف قبل التدوير
+backups = 3               # عدد الملفات القديمة المحفوظة
+
+[summary]
+model = "gemma4:e4b"                 # نموذج Ollama المحلي (ollama list)
+lang = "Arabic"                      # لغة الملخص
+ollama_url = "http://127.0.0.1:11434"
+cache = ".summaries.json"
+page_budget = 45                     # ثوانٍ لتحميل صفحة الفيديو؛ ارفعها (مثلاً 240) إن كانت شبكتك بطيئة
+
+[digest]
+time = ""                    # "07:30" لتشغيل النشرة يومياً من داخل الخادم؛ فارغ = يدوياً أو cron
+hours = 24                   # نافذة النشرة بالساعات
+top = 5                      # عدد أبرز القصص
+per_section = 5              # فيديوهات كل قسم في "Also new"
+summarize = 1                # 1 = يلخّص أبرز القصص بـ Ollama (أبطأ)، 0 = الملخصات الجاهزة فقط
+dir = "digests"
+telegram_chat = ""           # للإرسال إلى Telegram ضع معرّف المحادثة هنا، والرمز في TALLY_TELEGRAM_TOKEN
+
+[nlp]
+enabled = 1                  # 1 = تحليل العناوين (النوع، clickbait، الكيانات)، 0 = معطّل
+rules = "titlenlp.toml"      # القاموس والقواعد (يُعاد التحليل تلقائياً عند تعديله)
+clickbait_threshold = 0.6    # من هذه الدرجة (0-1) يُعتبر العنوان clickbait
+
+[ai]
+enabled = 1                 # 0 = يعطّل كل مزايا الذكاء المحلي هنا (التلخيص يبقى)
+model = ""                  # فارغ = نفس نموذج التلخيص. gemma4:e4b جيد للترجمة والتصنيف
+embed_model = "bge-m3"      # اسم النموذج (مفتاح التخزين). فارغ = بلا تضمين (يبقى TF-IDF)
+embed_path = "/home/ahmed/Documents/myProject/ATeam/tiny-classifier/models/hf/bge-m3"   # نسخة محلية جاهزة؛ فارغ = ollama pull bge-m3
+keep_alive = "10m"          # مدة بقاء النموذج في الذاكرة
+batch = 12                  # عناوين في كل طلب (ترجمة/تصنيف)
+window_hours = 72           # لا يُثري إلا فيديوهات هذه النافذة
+translate = 1               # ترجمة العناوين غير العربية
+classify = 1                # تصنيف العناوين الملتبسة بالنموذج
+semantic_threshold = 0.76   # تشابه التضمين لضم فيديو إلى قصة (معايَر على بياناتك: 0.62 يخلط مواضيع، 0.76 يجمع الخبر نفسه)
+dup_threshold = 0.90        # تشابه يعتبر الفيديو إعادة تدوير

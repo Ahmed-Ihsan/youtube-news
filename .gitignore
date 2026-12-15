@@ -1,0 +1,32 @@
+# Python caches and test output
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local vendored dependencies
+.vendor/
+
+# Local database and runtime state
+*.db
+*.db-journal
+.summaries.json
+.seen.json
+.ids.json
+.mute.json
+
+# Generated output and logs
+logs/
+digests/
+
+# Backups
+*.bak-*
+
+# Environment and secrets
+.env
+.env.*
+*.key
+
+# Editor and Claude local settings
+.claude/settings.local.json
+.idea/
+.vscode/

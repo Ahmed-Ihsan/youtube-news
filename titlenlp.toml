@@ -1,0 +1,191 @@
+# قواعد وقاموس تحليل العناوين (titlenlp.py). عدّل بحرية: التغيير يُلتقط تلقائياً ويُعاد التحليل.
+# المطابقة: لاتيني بحدود كلمات وبلا حساسية لحالة الأحرف؛ عربي بعد التطبيع (بلا تشكيل، أ/إ/آ=ا، ى=ي)
+# ومع سوابق اختيارية (و ف ب ل ك ال بال وال لل). البادئة cs: تجعل المطابقة حساسة لحالة الأحرف.
+
+# ---------------- الكيانات ----------------
+# type: company | product | person | tool    topic: وسم موضوع اختياري
+# weak_release = false: لا يكفي هذا الكيان لتفعيل كلمات الإصدار الضعيفة (new/جديد) كي لا يصير "سيارتي الجديدة في قراند" إصداراً.
+
+[entities."Claude Code"]
+type = "product"
+topic = "ai"
+aliases = ["Claude Code", "كلود كود"]
+
+[entities.Claude]
+type = "product"
+topic = "ai"
+aliases = ["Claude", "كلود"]
+
+[entities.Anthropic]
+type = "company"
+topic = "ai"
+aliases = ["Anthropic", "انثروبيك"]
+
+[entities.OpenAI]
+type = "company"
+topic = "ai"
+aliases = ["OpenAI", "اوبن ايه اي"]
+
+[entities.ChatGPT]
+type = "product"
+topic = "ai"
+aliases = ["ChatGPT", "شات جي بي تي", "تشات جي بي تي"]
+
+[entities.GPT]
+type = "product"
+topic = "ai"
+aliases = ["GPT"]
+
+[entities.Gemini]
+type = "product"
+topic = "ai"
+aliases = ["Gemini", "جيميني", "جيمناي"]
+
+[entities.Gemma]
+type = "product"
+topic = "ai"
+aliases = ["Gemma", "جيما"]
+
+[entities.Grok]
+type = "product"
+topic = "ai"
+aliases = ["Grok", "جروك"]
+
+[entities.DeepSeek]
+type = "product"
+topic = "ai"
+aliases = ["DeepSeek", "ديب سيك"]
+
+[entities."Hermes Agent"]
+type = "product"
+topic = "ai"
+aliases = ["Hermes Agent"]
+
+[entities.Cursor]
+type = "tool"
+topic = "programming"
+aliases = ["cs:Cursor"]
+
+[entities.Vercel]
+type = "company"
+topic = "programming"
+aliases = ["Vercel", "فيرسل"]
+
+[entities."Next.js"]
+type = "tool"
+topic = "programming"
+aliases = ["Next.js"]
+
+[entities.NVIDIA]
+type = "company"
+topic = "gadgets"
+aliases = ["NVIDIA", "انفيديا"]
+
+[entities.RTX]
+type = "product"
+topic = "gadgets"
+aliases = ["RTX"]
+
+[entities.Apple]
+type = "company"
+topic = "gadgets"
+aliases = ["Apple", "np:ابل"]   # np: بلا سوابق (كابل/بابل/الإبل ليست Apple)
+
+[entities.iPhone]
+type = "product"
+topic = "gadgets"
+aliases = ["iPhone", "ايفون"]
+
+[entities.Samsung]
+type = "company"
+topic = "gadgets"
+aliases = ["Samsung", "سامسونج", "سامسونغ"]
+
+[entities.Infinix]
+type = "company"
+topic = "gadgets"
+aliases = ["Infinix", "انفنكس"]
+
+[entities.GTA]
+type = "product"
+topic = "gaming"
+weak_release = false
+aliases = ["GTA", "قراند", "جراند ثيفت اوتو"]
+
+[entities."Clash Royale"]
+type = "product"
+topic = "gaming"
+weak_release = false
+aliases = ["Clash Royale", "كلاش رويال"]
+
+# ---------------- المواضيع ----------------
+[topics.ai]
+words = ["artificial intelligence", "LLM", "AI agent", "AI", "الذكاء الاصطناعي", "ذكاء اصطناعي", "نموذج لغوي"]
+
+[topics.programming]
+words = ["programming", "coding", "python", "javascript", "code", "برمجة", "بايثون"]
+
+[topics.gaming]
+words = ["gaming", "gameplay", "walkthrough", "العاب", "لعبة"]
+
+[topics.gadgets]
+words = ["smartphone", "phone", "laptop", "هواتف", "هاتف", "موبايل", "جوال"]
+
+[topics.news_politics]
+words = ["election", "parliament", "president", "انتخابات", "رئيس", "حكومة", "مجلس"]
+
+[topics.finance]
+words = ["bitcoin", "stock", "stocks", "crypto", "اسهم", "بيتكوين", "استثمار"]
+
+# ---------------- نوع الفيديو (الترتيب في الكود: noise، live، promo، comparison، release، tutorial، review، opinion) ----------------
+[kinds.live]
+words = ["livestream", "live stream", "live now", "live:", "🔴", "بث مباشر", "بث حي"]   # "live" وحدها تلتبس (Gemini Live، Sites Live)
+
+[kinds.comparison]
+words = ["vs", "versus", "مقارنة"]   # "مقابل" حُذفت: تعني غالباً "مقابل السعر"
+
+[kinds.release]
+strong = ["released", "releases", "launches", "launched", "announces", "announced", "introducing", "leaked", "unveils", "unveiled", "اطلاق", "اطلقت", "تسريب", "تسريبات", "رسميا", "new update", "latest update", "التحديث الجديد", "تحديث جديد", "اصدار جديد"]
+weak = ["new", "update", "updated", "جديد", "جديدة", "تحديث"]
+
+[kinds.tutorial]
+words = ["how to", "tutorial", "course", "step by step", "guide", "learn", "lesson", "شرح", "كيف تستخدم", "كيف تعمل", "كيف تصنع", "كيف تحصل", "كيف تبني", "كيف تنشئ", "طريقة", "دورة", "تعلم"]
+
+[kinds.review]
+words = ["review", "hands-on", "worth it", "tested", "مراجعة", "تجربة", "تجربتي"]
+
+[kinds.opinion]
+words = ["why", "my take", "truth about", "لماذا", "رأيي"]
+
+# ---------------- العروض التجارية (من العنوان فقط) ----------------
+[promo]
+words = ["np:خصم", "np:بخصم", "np:خصومات", "تخفيضات", "عرض خاص", "كوبون", "كود خصم", "giveaway", "sale", "discount", "coupon", "promo code", "Black Friday", "الجمعة البيضاء", "سحب على"]
+
+# ---------------- clickbait ----------------
+[clickbait]
+emoji = "🔥😱🚨🤯💀😳"
+
+[clickbait.weights]
+caps = 0.35
+all_caps_title = 0.5
+punct = 0.3
+hype_word = 0.45
+curiosity = 0.4
+emoji = 0.25
+death_question = 0.45
+
+[clickbait.words]
+hype_word = ["insane", "shocking", "game changer", "gamechanger", "you won't believe", "you won’t believe", "mind blowing", "unbelievable", "crazy", "مرعب", "صدمة", "صادم", "لن تصدق", "كارثة", "جنوني"]
+curiosity = ["nobody tells you", "nobody talks about", "nobody is talking about", "the truth about", "this changes everything", "what they don't tell you", "what they don’t tell you", "secret", "السر", "الحقيقة الصادمة"]
+# "*" = من كلمة إلى ثلاث (is Cursor dead)، ويجب أن يقع كيان داخل المقطع المطابَق؛ العبارات بلا "*" تكفي معها أي كيان في العنوان.
+death_question = ["is * dead", "is * over", "is * finished", "هل انتهى", "هل مات", "نهاية"]
+
+# ---------------- الرعاية (من الوصف؛ معلوماتي فقط ولا يُخفي الفيديو) ----------------
+# أنماط regex بلا حساسية لحالة الأحرف، تُطبَّق على كل سطر من الوصف؛ والسطر الذي يطابق أي استثناء يُهمل.
+[sponsored]
+patterns = ["sponsored by", "for sponsoring", "today'?s sponsor", "(?<!\\w)Sponsor:", "برعاية\\s+\\S+"]
+exclude = ["sponsor a video", "for sponsorship", "become a sponsor", "للدعاية\\s*و\\s*الرعاية", "\\baffiliate\\b", "not sponsored", "isn'?t sponsored", "no sponsor"]
+
+# ---------------- اللغة ----------------
+[lang]
+es_stop = ["que", "para", "con", "los", "las", "una", "cómo", "por", "cuando", "así", "nadie"]

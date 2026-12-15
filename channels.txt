@@ -1,0 +1,266 @@
+# قنوات Tally. أسطر [القسم] تبدأ قسمًا، وكل قناة: @handle  # الاسم
+# التصنيف تقريبي من وصف كل قناة؛ انقل أي سطر بين الأقسام بحرية.
+
+[AI & Machine Learning]
+@NeuralNine  # NeuralNine
+@IBMTechnology  # IBM Technology
+@emowe  # Emowe
+@stefan_3d_ai  # Stefan 3D AI
+@matteo-AI-69  # Matteo AI
+@austin.marchese  # Austin Marchese
+@agoofyintelligence  # A Goofy Intelligence
+@kaiexplainsYT  # Kai
+@TonbisAIGarage  # Tonbi's AI Garage
+@MattJohnstonai  # Matt Johnston | AI Engineer
+@aiDotEngineer  # AI Engineer
+@RayCodingCorner  # Ray Codes
+@AIStackEngineer  # AI Stack Engineer
+@TheMetaverseGuy  # The Metaverse Guy
+@zenvanriel  # Zen van Riel
+@fahdmirza  # Fahd Mirza
+@MrBrunoVega  # Bruno Vega
+@BoxminingAI  # Superbash (BoxminingAI)
+@t.ghoush  # ثائر TG
+@thecodebear  # Code Bear
+@AICodeKing  # AICodeKing
+@LiamOttley  # Liam Ottley
+@MarvijoSoftware  # Marvijo AI Software
+@theAIsearch  # AI Search
+@Bijanbowen  # Bijan Bowen
+@matthew_berman  # Matthew Berman
+@EricWTech  # Eric Tech
+@mansel.scheffel  # Mansel Scheffel
+@WelchLabs  # Welch Labs
+@claude  # Claude
+@anthropic-ai  # Anthropic
+@CreatorMagicAI  # Creator Magic
+@JulianGoldiePodcast  # AI News Today
+@Analyticsvidhya  # Analytics Vidhya
+@per_simmons  # Pat Simmons
+@UniverseofAIz  # Universe of AI
+@SkillLeapAI  # Skill Leap AI
+@brmjhaai  # برمجها AI
+@ColeMedin  # Cole Medin
+@iamAImaster  # AI Master
+@engineerprompt  # Prompt Engineering
+@LiteAILab  # Lite AI Lab
+@ZazenCodes  # ZazenCodes
+@PandaMakingMoney  # Panda Making Money
+@VisualAIOfficial  # Visual AI
+@TheEricMichaud  # Eric Michaud
+@bilawalsidhu  # Bilawal Sidhu
+@Dubibubiii  # Dubibubi
+@TheAiGrid  # TheAIGRID
+@nicksaraev  # Nick Saraev
+@Wanderloots  # Wanderloots
+@dr_hebaahmed  # Heba Ahmed
+@CodeWithAarohi  # Code With Aarohi
+@NicolaiAI  # Nicolai Nielsen
+@LearnOpenCV  # LearnOpenCV
+@RedStapler_channel  # Red Stapler
+@manolo.remiddi  # Manolo Remiddi
+@AndrejKarpathy  # Andrej Karpathy
+@AIAdev  # AIA
+@yoshtm  # Yosh
+@neatai6702  # Neat AI
+@CheesyAI  # Cheesy AI
+@remakebench  # RemakeBench
+@ByteForward  # ByteForward
+@Edward.Donner  # Edward Donner
+@Alibaba_Qwen  # Qwen
+@readyforai.english  # Ready For AI
+@PixelArtistry_  # PixelArtistry
+@teckytalkai  # TeckyTalkAI
+@AyushSinghSh  # Ayush Singh
+@thedatajanitor9537  # the data janitor
+@realworldml  # Pau Labarta Bajo
+@Ai_Arab_Community  # مجتمع الذكاء الاصطناعي
+@borismeinardus  # Boris Meinardus
+@InfiniteCodes_  # Infinite Codes
+@AAmini  # Alexander Amini
+@patloeber  # Patrick Loeber
+@pysource-com  # Pysource
+@sentdex  # sentdex
+@Green-Code  # Green Code
+@NicholasRenotte  # Nicholas Renotte
+
+[Programming & Data]
+@SimplilearnOfficial  # Simplilearn
+@ThePrimeTimeagen  # The PrimeTime
+@betterstack  # Better Stack
+@cs50  # CS50
+@adityasainitech  # Aditya Saini Tech
+@Intellipaat  # Intellipaat
+@mikeynocode  # Mikey No Code
+@DataWithBaraa  # Data with Baraa
+@Cloud-Codes  # Cloud Codes
+@javascriptmastery  # JavaScript Mastery
+@KodeKloud  # KodeKloud
+@GithubAwesome  # Github Awesome
+@GateSmashers  # Gate Smashers
+@Eduonix  # Eduonix Learning Solutions
+@wscubetech  # WsCube Tech
+@alpacatech  # Alpaca Tech
+@BashmohandesMazen  # Bashmohandes Mazen - بشمهندس مازن
+@codingvi  # CodingVi
+@infotech4you_Marwasoliman  # Infotech4you - مروي سليمان
+@hayk.simonyan  # Hayk Simonyan
+@NagdyWP  # Ahmed Nagdy - أحمد نجدي
+@GhareebElshaikh  # غريب الشيخ
+@Fireship  # Fireship
+@AliShahin  # Ali Shahin
+@PythonArab  # Python Arabic Community
+@TechWorldwithNana  # TechWorld with Nana
+@mmbesar  # Mohammed Besar - محمد بيصار
+@365DataScience  # 365 Data Science
+@CSDojo  # CS Dojo
+@bitsnpixels-io  # Bits & Pixels
+@nocodemba  # No Code MBA
+@ConceptAndCodingByShrayansh  # Concept && Coding - by Shrayansh
+@CodistCS  # Codist
+@Codezilla  # Codezilla
+@MagdyBytes  # أحمد مجدي - MagdyBytes
+@devopstoolbox  # DevOps Toolbox
+@TheCodingSloth  # The Coding Sloth
+@datatutorials1  # Data Tutorials
+@sop2  # Sop 2
+@WebDevSimplified  # Web Dev Simplified
+@freecodecamp  # freeCodeCamp.org
+@CoderShiyar  # Coder Shiyar (كودر شيار)
+@ElzeroWebSchool  # Elzero Web School
+@edurekaIN  # edureka!
+@TechWithTim  # Tech With Tim
+@mattpocockuk  # Matt Pocock
+@IBMDeveloperAdvocates  # IBM Developer
+@BettaTech  # BettaTech
+@MoCodeDev  # MO CODE | موكود
+@webdoze  # WEBdoze
+@TechWithNikola  # Tech With Nikola
+@PezzzasWork  # Pezzza's Work
+@agardnerit  # Adam Gardner
+@TarekAlabd  # Tarek Alabd
+@KyleCookWDS  # Kyle Cook from Web Dev Simplified
+@PassionateCoders  # Passionate Coders | محمد المهدي
+@fiqh-dev  # فقه البرمجة
+@programmingwithmosh  # Programming with Mosh
+@thepycoachES  # Frank Andrade
+@codeinajiffy  # Code In a Jiffy
+@ByteByteGo  # ByteByteGo
+@Nerdslesson  # Nerd's lesson
+@Pythonic  # Pythonic
+@Rakwan  # راكوان للبرمجة - CodeRK
+@NeilRhodesHMC  # Neil Rhodes
+@mCoding  # mCoding
+@xycs  # xycs
+@Codegun0  # Code Gun
+@CodeBuster1994  # CodeBuster
+@iamrithmic  # rithmic
+@CodeFuture  # CodeFuture
+@codepersist  # Code Persist
+@xamaringuy1951  # Xamarin Guy
+@Old-channel-mazen  # مازن كندا (قناة قديمة متوقفة)
+@yallacode_  # يلا كود
+@JohnyDev  # جوني ديڤ
+@FamilyCoopGaming  # ClarityCoders
+@codingwdabest8903  # Coding w/ da Best
+@m_reda  # Mohammed Reda
+@StrangeLoopConf  # Strange Loop Conference
+@MrPSolver  # Mr. P Solver
+@coreyms  # Corey Schafer
+@NextDayVideo  # Next Day Video
+@insidecode  # Inside code
+@thenewbaghdad  # TheNewBaghdad
+@MuhammedEssa  # Muhammed Essa
+@CodingEntrepreneurs  # CodingEntrepreneurs
+@ProgrammingAdvices  # Programming Advices
+
+[Game Dev]
+@Sop_dev  # سوب | Sop
+@NOUR_ELDIN_ELEMBA3AWY  # Nour Eldin Elemb3awy
+@Yami_Uria  # Yami | يامي
+@Brackeys  # Brackeys
+@GorkaGames  # Gorka Games
+@CodeNoodles  # CodeNoodles
+@willkwan  # Will Kwan
+@MattLakeTA  # Matt Lake
+@ClearCode  # Clear Code
+@arabicunreal4196  # Arabic Unreal
+@SebastianLague  # Sebastian Lague
+@HARFANG3D  # HARFANG 3D
+
+[Cybersecurity & Networking]
+@GuidedHacking  # Guided Hacking
+@davidbombal  # David Bombal
+@NetworkChuck  # NetworkChuck
+@cryptodome22  # cryptodome
+
+[Electronics & Robotics]
+@electronics-education  # عاشور مغربي
+@robotformula  # Robot Formula
+@ToPProjectsCompilation  # ToP Projects Compilation
+@RobotixwithSina  # أنا أحب الروبوتات
+@programmingelectronics  # Programming Electronics Academy
+@BINARYUPDATES  # BINARYUPDATES
+@DFROBOTCN  # DFRobot
+@notarduino5456  # Not Arduino
+@Dronebotworkshop  # DroneBot Workshop
+
+[Tech & Gadgets]
+@atlasunitofficial  # Atlas Unit Official
+@softwaregent7443  # Damian Malliaros
+@HuaweiMobile  # Huawei Mobile
+@Google  # Google
+@NVIDIA  # NVIDIA
+@AMD  # AMD
+@MicrosoftHoloLens  # Microsoft HoloLens
+@JonsTech  # JonsTech
+@hishtech9  # هشام علي
+@LinusTechTips  # Linus Tech Tips
+@Waheedtechtips  # Waheed Tech | وحيد تك
+@gigatechshow  # Giga Tech Show
+@garnosy  # احمد الجرنوسي Elgarnosy
+@Cambotar  # Cambotar | كمبوطر
+@iMADTechs  # iMAD Tech
+@Hay-trix  # Haytrix
+@Tech2wild1  # Tech2WiLD
+@AndroidBasha  # Android Basha | أندرويد باشا
+@mustafaelfeki  # Mustafa El-Feki - مصطفى الفقي
+@epichardware98  # EPIC HARDWARE
+@AliHadiAli  # علي هادي علي
+@Omardizer  # Omardizer | عمرديزر
+@Arabhardware  # Arabhardware - عرب هاردوير
+@sankara1  # سنكرة SANKARA
+@SANKARAPLUS  # سنكرة PLUS
+@l_Humanl  # Human | إنسان
+@Tech_And_info  # Tech & info | تقنيات ومعلومات
+@TECHLAW9  # تيك لو | Tech law
+@amni  # Amni Tech
+@Avdan  # Avdan
+@techquotes  # Tech Quotes
+@simoxyy78xyy  # Computing and Technology
+@TheTechCrew  # The Tech Crew
+@MahmoudOba  # Mahmoud Oba
+@sieuweelferink6852  # Sieuwe Elferink
+@TrickiKnow  # TricK i Know
+
+[Science & Knowledge]
+@3blue1brown  # 3Blue1Brown
+@udiprod  # udiprod
+@tech___zone  # TechZone
+@BranchEducation  # Branch Education
+@Socratica  # Socratica
+
+[Education & Languages]
+@Learn_Simply  # اتعلم ببساطة
+@taelum  # Taelum تَعلُم
+
+[Business & Self-growth]
+@robinebers  # Robin Ebers
+@AbdellatifSaidA  # عبداللطيف سعيد Abdellatif Said
+@AstroKJ  # Astro K Joseph
+
+[Other]
+@mofarouk01  # MoeLab - مصطفي فاروق
+@pookiehd  # pookie
+@shef0  # OP_5M
+@HeshamAsem  # Hesham Asem
