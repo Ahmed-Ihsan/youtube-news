@@ -32,6 +32,13 @@ class NlpConfigTests(unittest.TestCase):
             with self.assertRaises(config.ConfigError, msg=body):
                 config.load(self.write(body))
 
+    def test_jev_backend_settings(self):
+        c = config.load(self.write('[ai]\nclassify_backend = "jev"\njev_url = "http://127.0.0.1:9000"\n'))
+        self.assertEqual((c.ai_classify_backend, c.ai_jev_url), ("jev", "http://127.0.0.1:9000"))
+        for body in ('[ai]\nclassify_backend = "gpt"\n', '[ai]\njev_url = "http://example.com:8017"\n'):
+            with self.assertRaises(config.ConfigError, msg=body):
+                config.load(self.write(body))
+
     def test_project_config_toml_loads(self):
         c = config.load(config.ROOT / "config.toml")
         self.assertEqual(c.nlp_enabled, 1)

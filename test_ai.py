@@ -5,7 +5,7 @@ from unittest import mock
 
 import numpy as np
 
-import ai, cluster, config, db, digest, llm, prefs, rag
+import ai, cluster, config, db, digest, jev, llm, prefs, rag
 
 NOW = datetime(2026, 12, 3, 8, 0, tzinfo=timezone.utc)
 
@@ -204,6 +204,72 @@ class Pipeline(DbCase):
             cl = ai.load_classes([a["id"], b["id"]])
         self.assertEqual(cl[a["id"]]["cb"], 0.9)
         self.assertNotIn(b["id"], cl)
+
+    JEV_ANS = {"clickbait": {"type": "noul", "noul": 0.83}, "promo": {"type": "noul", "noul": 0.1},
+               "recycled": {"type": "noul", "noul": 0.7},
+               "kind": {"type": "choice", "choice": "review", "probabilities": {}}}
+
+    def test_classify_with_jev_backend(self):
+        a = vid(1, "A", title="Maybe bait title", facts={"cb": 0.5})
+        self.seed([a])
+        cfg = self.cfg(ai_classify_backend="jev")
+        decide = mock.Mock(return_value=self.JEV_ANS)
+        ollama = mock.Mock()
+        with mock.patch.object(jev, "model_name", return_value="jevos-v4"), mock.patch.object(jev, "decide", decide), \
+                mock.patch.object(llm, "chat_json", ollama), mock.patch.object(config, "current", return_value=cfg):
+            self.assertEqual(ai.classify_missing([a], cfg), 1)
+            cl = ai.load_classes([a["id"]])
+            self.assertEqual(ai._classify_todo([a], cfg), [])          # لا إعادة
+        ollama.assert_not_called()
+        self.assertIn("Maybe bait title", decide.call_args[0][0])
+        self.assertEqual(cl[a["id"]]["cb"], 0.83)
+        self.assertEqual(cl[a["id"]]["kind"], "other")        # النوع يبقى للقواعد
+        self.assertNotIn("kind", decide.call_args[0][1])
+        self.assertFalse(cl[a["id"]]["promo"])
+        self.assertTrue(cl[a["id"]]["recycled"])
+        self.assertEqual(db.ai_get("classify", [a["id"]])[a["id"]]["model"], "jev:jevos-v4")
+
+    def test_jev_down_falls_back_to_ollama(self):
+        a = vid(1, "A", title="Maybe bait title", facts={"cb": 0.5})
+        self.seed([a])
+        cfg = self.cfg(ai_classify_backend="jev")
+        fake = mock.Mock(return_value={"items": [{"i": 0, "e": "Maybe bait ", "clickbait": 0.4, "kind": "news",
+                                                  "promo": False, "recycled": False, "reason": "ok"}]})
+        with mock.patch.object(jev, "model_name", return_value=None), mock.patch.object(llm, "chat_json", fake), \
+                mock.patch.object(config, "current", return_value=cfg):
+            self.assertEqual(ai.classify_missing([a], cfg), 1)
+            self.assertEqual(ai.load_classes([a["id"]])[a["id"]]["cb"], 0.4)
+        self.assertEqual(db.ai_get("classify", [a["id"]])[a["id"]]["model"], "m")
+
+    def test_jev_rejected_item_is_marked_failed_not_fatal(self):
+        a = vid(1, "A", title="Maybe bait title", facts={"cb": 0.5})
+        b = vid(2, "B", title="Another maybe", facts={"cb": 0.5})
+        self.seed([a, b])
+        cfg = self.cfg(ai_classify_backend="jev")
+        def decide(state, q, c):
+            if "Another" in state:
+                raise llm.LLMError("jev answered 422.", bad=True)
+            return self.JEV_ANS
+        with mock.patch.object(jev, "model_name", return_value="jevos-v4"), mock.patch.object(jev, "decide", decide), \
+                mock.patch.object(config, "current", return_value=cfg):
+            self.assertEqual(ai.classify_missing([a, b], cfg), 1)
+            self.assertEqual(set(ai.load_classes([a["id"], b["id"]])), {a["id"]})
+            self.assertEqual(ai._classify_todo([a, b], cfg), [])       # المرفوض لا يُعاد بلا نهاية
+
+    def test_jev_server_dying_stops_the_stage(self):
+        a = vid(1, "A", title="Maybe bait title", facts={"cb": 0.5})
+        self.seed([a])
+        cfg = self.cfg(ai_classify_backend="jev")
+        with mock.patch.object(jev, "model_name", return_value="jevos-v4"), \
+                mock.patch.object(jev, "decide", side_effect=llm.LLMError("jev isn't running.")), \
+                mock.patch.object(config, "current", return_value=cfg):
+            with self.assertRaises(llm.LLMError):
+                ai.classify_missing([a], cfg)
+            self.assertEqual(len(ai._classify_todo([a], cfg)), 1)      # لم يُعلَّم فاشلاً: يُعاد لاحقاً
+
+    def test_parse_jev_rejects_incomplete_answers(self):
+        self.assertIsNone(ai.parse_jev({"clickbait": {"noul": 0.5}}))
+        self.assertIsNone(ai.parse_jev({**self.JEV_ANS, "promo": {"noul": "x"}}))
 
     def test_failed_classification_marker_is_not_displayed(self):
         a = vid(1, "A", title="Maybe bait title", facts={"cb": 0.5})

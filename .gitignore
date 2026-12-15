@@ -9,6 +9,8 @@ __pycache__/
 # Local database and runtime state
 *.db
 *.db-journal
+*.db-shm
+*.db-wal
 .summaries.json
 .seen.json
 .ids.json

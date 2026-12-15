@@ -10,6 +10,7 @@ A local tool that collects the latest videos from the YouTube channels you follo
 - **Summaries**: transcripts are summarized with a local model through [Ollama](https://ollama.com).
 - **Daily digest**: `digest.py` builds the top stories into `digests/` (HTML, text, and JSON), and can send it to Telegram.
 - **Optional local AI**: embeddings and search through BGE-M3 (see `docs/ai.md`). If it is not set up, the app falls back to its rule-based methods.
+- **Title classification with jev** (optional): with `[ai] classify_backend = "jev"`, clickbait, promo and recap checks run on a local jev decision server on the CPU (`~/apps/jev/start-jev.sh`, port 8017), leaving the GPU to Ollama. `run.sh` starts it when the script is found (override the path with `TALLY_JEV_START`). If jev is not running, classification uses Ollama.
 
 ## Requirements
 
