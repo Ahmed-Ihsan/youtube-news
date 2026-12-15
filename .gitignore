@@ -30,3 +30,6 @@ digests/
 .claude/settings.local.json
 .idea/
 .vscode/
+
+# Local launch config (contains a private LAN address)
+.claude/
